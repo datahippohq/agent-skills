@@ -1,0 +1,18 @@
+{
+  "name": "datahippo",
+  "owner": {
+    "name": "DataHippo"
+  },
+  "metadata": {
+    "description": "Official DataHippo agent plugin repository",
+    "version": "1.0.0",
+    "pluginRoot": "plugins"
+  },
+  "plugins": [
+    {
+      "name": "datahippo",
+      "source": "datahippo",
+      "description": "Official DataHippo plugin for observability, LLM analytics, dashboards, and alerts"
+    }
+  ]
+}

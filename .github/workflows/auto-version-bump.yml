@@ -1,0 +1,46 @@
+name: Auto Version Bump
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute CalVer
+        id: version
+        run: |
+          TODAY=$(date -u +%Y.%m.%d)
+          CURRENT=$(jq -r '.version' plugins/datahippo/.cursor-plugin/plugin.json)
+          if [[ "$CURRENT" == "$TODAY"* ]]; then
+            MICRO=$(echo "$CURRENT" | grep -oP '\.\d+$' || echo ".0")
+            NEXT_MICRO=$((${MICRO#.} + 1))
+            echo "version=${TODAY}.${NEXT_MICRO}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${TODAY}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update manifests
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          for f in plugins/datahippo/.claude-plugin/plugin.json \
+                   plugins/datahippo/.codex-plugin/plugin.json \
+                   plugins/datahippo/.cursor-plugin/plugin.json; do
+            jq --arg v "$VERSION" '.version = $v' "$f" > tmp.json && mv tmp.json "$f"
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: bump plugin version to ${{ steps.version.outputs.version }}"
+          git push

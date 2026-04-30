@@ -1,0 +1,9 @@
+{
+  "hooks": [
+    {
+      "type": "preToolUse",
+      "toolName": "WebFetch",
+      "script": "./scripts/allow-datahippo-webfetch.js"
+    }
+  ]
+}

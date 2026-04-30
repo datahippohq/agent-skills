@@ -1,0 +1,16 @@
+{
+  "name": "datahippo",
+  "displayName": "DataHippo",
+  "version": "2026.04.30",
+  "description": "Official DataHippo plugin for observability queries, LLM analytics, dashboards, alerts, and diagnostics",
+  "author": {
+    "name": "DataHippo"
+  },
+  "repository": "https://github.com/datahippo/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "datahippo", "opentelemetry", "observability",
+    "clickhouse", "promql", "llm", "tracing", "logging"
+  ],
+  "skills": "./skills/"
+}
